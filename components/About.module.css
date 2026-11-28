@@ -1,19 +1,46 @@
-.grid {
+.story {
   display: grid;
-  gap: 20px;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 24px;
+  max-width: 680px;
+  margin-bottom: 64px;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
 }
 
-.wide {
-  grid-column: 1 / -1;
-}
-
-.list {
+.interests {
   display: grid;
-  gap: 10px;
-  padding-left: 1.2em;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  list-style: none;
+  margin-bottom: 64px;
 }
 
-.list li::marker {
-  content: "→  ";
+.interestTitle {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.learning {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  list-style: none;
+}
+
+.learning li {
+  display: flex;
+  gap: 12px;
+  padding: 16px 24px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+
+.check {
+  font-family: var(--font-mono), monospace;
+  color: var(--muted);
+  flex-shrink: 0;
 }
