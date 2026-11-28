@@ -15,6 +15,9 @@ export default function Hero({ profile }) {
         <p className={styles.name} style={{ "--i": 1 }}>
           {profile.name} <span className="muted">{profile.handle}</span>
         </p>
+        <p className={styles.role} style={{ "--i": 1 }}>
+          {profile.role}
+        </p>
         <h1 className={styles.title} style={{ "--i": 2 }}>
           {hero.hello}
         </h1>

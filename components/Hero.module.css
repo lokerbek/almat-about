@@ -39,7 +39,14 @@
 .name {
   font-size: 1.125rem;
   font-weight: 500;
-  margin-bottom: 16px;
+  margin-bottom: 4px;
+}
+
+.role {
+  max-width: 36ch;
+  font-size: 1rem;
+  color: var(--muted);
+  margin-bottom: 24px;
 }
 
 .title {
