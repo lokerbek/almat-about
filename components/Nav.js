@@ -8,7 +8,7 @@ export default function Nav({ name, contacts, t }) {
         <a className={styles.brand} href="#top">
           {name}
         </a>
-        <nav className={styles.links} aria-label={t.sections.about}>
+        <nav className={styles.links}>
           {t.nav.map((id) => (
             <a key={id} href={`#${id}`}>
               {t.sections[id]}

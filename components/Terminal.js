@@ -54,7 +54,14 @@ export default function Terminal({ lines }) {
             <div key={i} className={`${styles.line} ${tone}`}>
               <span className={styles.ghost}>{lines[i]}</span>
               <span className={styles.typed}>
-                {shown}
+                {tone === styles.command ? (
+                  <>
+                    <span className={styles.prompt}>{shown.slice(0, 1)}</span>
+                    {shown.slice(1)}
+                  </>
+                ) : (
+                  shown
+                )}
                 {i === cursorLine && <span className={styles.cursor} />}
               </span>
             </div>

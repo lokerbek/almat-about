@@ -1,32 +1,30 @@
 .terminal {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
+  background: #0b0b0c;
+  border-radius: 27px;
   overflow: hidden;
   font-family: var(--font-mono), monospace;
   font-size: 1rem;
-  line-height: 1.5rem;
+  line-height: 1.6;
 }
 
 .bar {
   display: flex;
   gap: 8px;
-  padding: 12px 16px;
-  background: var(--surface-2);
-  border-bottom: 1px solid var(--border);
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--line);
 }
 
 .bar span {
   width: 12px;
   height: 12px;
   border-radius: 9999px;
-  background: var(--border);
+  background: var(--line);
 }
 
 .body {
   display: grid;
-  gap: 8px;
-  padding: 24px;
+  gap: 12px;
+  padding: 32px 24px 40px;
 }
 
 /* Невидимая полная строка держит высоту, напечатанная лежит поверх неё: вёрстка не прыгает */
@@ -49,22 +47,37 @@
 }
 
 .success {
-  color: var(--done);
+  color: var(--sky);
+}
+
+.prompt {
+  color: var(--gold);
 }
 
 .cursor {
   display: inline-block;
   width: 10px;
-  height: 20px;
+  height: 1.2em;
   margin-left: 2px;
-  vertical-align: -4px;
-  background: var(--text);
+  vertical-align: -0.2em;
+  background: var(--sky);
   animation: blink 1s steps(1) infinite;
 }
 
 @keyframes blink {
   50% {
     opacity: 0;
+  }
+}
+
+@media (min-width: 768px) {
+  .terminal {
+    font-size: 1.25rem;
+  }
+
+  .body {
+    padding: 48px 40px 56px;
+    gap: 16px;
   }
 }
 
