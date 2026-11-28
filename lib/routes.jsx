@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Shell from "@/components/Shell";
 import ProjectPage from "@/components/ProjectPage";
+import HowIBuiltPage from "@/components/HowIBuiltPage";
 
 // Логика страницы /projects/[slug] для любого языка. Роуты ru и en только передают свои данные.
 export function projectRoute({ pages, profile, t }) {
@@ -26,6 +27,21 @@ export function projectRoute({ pages, profile, t }) {
       return (
         <Shell profile={profile} t={t} subpath={`/projects/${slug}`}>
           <ProjectPage page={page} t={t} />
+        </Shell>
+      );
+    },
+  };
+}
+
+// Страница /how-i-built для любого языка.
+export function howIBuiltRoute({ data, profile, t }) {
+  return {
+    metadata: { title: `${data.title} · ${profile.name}`, description: data.intro },
+
+    Page() {
+      return (
+        <Shell profile={profile} t={t} subpath="/how-i-built">
+          <HowIBuiltPage data={data} t={t} />
         </Shell>
       );
     },

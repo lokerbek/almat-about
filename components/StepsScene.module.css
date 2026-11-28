@@ -161,4 +161,10 @@
     opacity: 0.2;
     transform: none;
   }
+
+  /* Длинное описание шага видно только у текущего, иначе 7 шагов не влезут в экран */
+  .past .detail,
+  .future .detail {
+    display: none;
+  }
 }
