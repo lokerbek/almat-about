@@ -22,8 +22,9 @@
   padding: 4px 16px;
   margin-bottom: 32px;
   border: 1px solid var(--line);
-  border-radius: 9999px;
+  border-radius: 20px;
   font-size: 1rem;
+  text-align: left;
 }
 
 .dot {
