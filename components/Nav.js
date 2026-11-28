@@ -1,27 +1,28 @@
+import Link from "next/link";
+import { altHref } from "@/data/ui";
 import styles from "./Nav.module.css";
 
-// Стеклянная панель сверху: имя, якоря секций (на широких экранах), язык и Telegram.
-export default function Nav({ name, contacts, t }) {
+// Стеклянная панель сверху: имя, якоря секций главной и страница «Как я сделал» (на широких экранах),
+// язык и Telegram. Якоря ведут на главную, поэтому работают и со вложенных страниц.
+export default function Nav({ name, contacts, t, subpath }) {
   return (
     <header className={styles.nav}>
       <div className={`container ${styles.inner}`}>
-        <a className={styles.brand} href="#top">
+        <Link className={styles.brand} href={t.path}>
           {name}
-        </a>
+        </Link>
         <nav className={styles.links}>
           {t.nav.map((id) => (
-            <a key={id} href={`#${id}`}>
+            <Link key={id} href={`${t.path}#${id}`}>
               {t.sections[id]}
-            </a>
+            </Link>
           ))}
+          <Link href={`${t.prefix}/how-i-built`} aria-current={subpath === "/how-i-built" ? "page" : undefined}>
+            {t.navHowIBuilt}
+          </Link>
         </nav>
         <div className={styles.actions}>
-          <a
-            className={styles.lang}
-            href={t.switchTo.href}
-            hrefLang={t.switchTo.href === "/en" ? "en" : "ru"}
-            title={t.switchTo.title}
-          >
+          <a className={styles.lang} href={altHref(t, subpath)} hrefLang={t.switchTo.lang} title={t.switchTo.title}>
             {t.switchTo.label}
           </a>
           <a className={styles.cta} href={contacts.telegram} target="_blank" rel="noopener noreferrer">
