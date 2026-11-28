@@ -17,7 +17,6 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  flex-wrap: wrap;
   padding: 10px 14px;
   border-bottom: 2px solid var(--text);
 }
@@ -45,17 +44,18 @@
 }
 
 .title {
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-heading), sans-serif;
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 600;
+  line-height: 1.35;
   color: var(--text);
-  flex: 1 1 auto;
+  flex: 1 1 0;
   min-width: 0;
   overflow-wrap: anywhere;
 }
 
 .label {
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-heading), sans-serif;
   font-size: 1rem;
   color: var(--text);
   background: #ffffff;

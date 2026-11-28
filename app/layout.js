@@ -12,7 +12,7 @@ const inter = Inter({
   subsets: ["latin", "cyrillic"],
 });
 
-// У Space Mono нет кириллицы: русские метки покажутся системным моноширинным шрифтом.
+// У Space Mono нет кириллицы, поэтому им набраны только латинские метки (стек в чипах).
 const spaceMono = Space_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
