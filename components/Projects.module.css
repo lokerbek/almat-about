@@ -25,33 +25,6 @@
   letter-spacing: -0.035em;
 }
 
-.status {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 12px;
-  border: 1px solid currentColor;
-  border-radius: 9999px;
-  font-size: 1rem;
-  font-weight: 500;
-}
-
-.status::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 9999px;
-  background: currentColor;
-}
-
-.done {
-  color: var(--done);
-}
-
-.progress {
-  color: var(--progress);
-}
-
 .body {
   display: grid;
   gap: 24px;

@@ -1,4 +1,5 @@
 import Reveal from "./Reveal";
+import StatusBadge from "./StatusBadge";
 import styles from "./Projects.module.css";
 
 export default function Projects({ projects, t }) {
@@ -17,9 +18,7 @@ export default function Projects({ projects, t }) {
               style={{ "--delay": `${i * 80}ms` }}
             >
               <div className={styles.head}>
-                <span className={`${styles.status} ${project.status === t.statusDone ? styles.done : styles.progress}`}>
-                  {project.status}
-                </span>
+                <StatusBadge status={project.status} t={t} />
                 <h3 className={styles.title}>{project.title}</h3>
               </div>
               <div className={styles.body}>
