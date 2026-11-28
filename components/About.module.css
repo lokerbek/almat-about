@@ -1,0 +1,19 @@
+.grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.list {
+  display: grid;
+  gap: 10px;
+  padding-left: 1.2em;
+}
+
+.list li::marker {
+  content: "→  ";
+}
