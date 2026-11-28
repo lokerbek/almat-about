@@ -99,8 +99,7 @@ a {
 }
 
 /* Заголовок секции: крупный, с плотным трекингом */
-.headline,
-.heading-2 {
+.headline {
   font-size: 2.25rem;
   line-height: 1.05;
   letter-spacing: -0.035em;
@@ -123,8 +122,7 @@ a {
     padding: 160px 0;
   }
 
-  .headline,
-  .heading-2 {
+  .headline {
     font-size: 4.5rem;
     margin-bottom: 64px;
   }
@@ -165,33 +163,9 @@ a {
   color: #000000;
 }
 
-.btn-secondary,
 .btn-ghost {
   background: transparent;
   color: var(--text);
-}
-
-/* Карточка: используется редко, основной приём страницы — строки и типографика */
-.card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 28px;
-  padding: 32px;
-}
-
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  list-style: none;
-}
-
-.tag {
-  font-family: var(--font-mono), monospace;
-  font-size: 1rem;
-  padding: 4px 12px;
-  border: 1px solid var(--line);
-  border-radius: 9999px;
 }
 
 /* Появление при скролле: атрибут data-reveal ставит компонент Reveal */
