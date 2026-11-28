@@ -10,8 +10,6 @@
   flex-direction: column-reverse;
   justify-content: flex-end;
   gap: 8px;
-  padding: 24px 0 0;
-  border: 1px solid transparent;
 }
 
 .value {
