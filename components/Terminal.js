@@ -10,13 +10,15 @@ const START_DELAY = 600;
 // Карточка-терминал: строки печатаются по символу, курсор стоит на текущей строке.
 export default function Terminal({ lines }) {
   const chars = lines.map((line) => Array.from(line));
-  const offsets = chars.reduce((acc, line, i) => [...acc, (acc[i - 1] ?? 0) + (i ? chars[i - 1].length : 0)], []);
+  const offsets = startOffsets(chars);
   const total = offsets.at(-1) + chars.at(-1).length;
-  const lineEnds = new Set(chars.map((line, i) => offsets[i] + line.length));
 
   const [count, setCount] = useState(0);
 
   useEffect(() => {
+    const chars = lines.map((line) => Array.from(line));
+    const lineEnds = new Set(startOffsets(chars).map((start, i) => start + chars[i].length));
+    const total = Math.max(...lineEnds);
     let timer;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       timer = setTimeout(() => setCount(total), 0);
@@ -31,9 +33,7 @@ export default function Terminal({ lines }) {
     };
     timer = setTimeout(tick, START_DELAY);
     return () => clearTimeout(timer);
-    // Строки статичны, перезапускать печать при ререндере не нужно.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [total]);
+  }, [lines]);
 
   const current = chars.findIndex((line, i) => count < offsets[i] + line.length);
   const cursorLine = current === -1 ? chars.length - 1 : current;
@@ -63,4 +63,14 @@ export default function Terminal({ lines }) {
       </div>
     </div>
   );
+}
+
+// С какого по счёту символа начинается каждая строка.
+function startOffsets(chars) {
+  let sum = 0;
+  return chars.map((line) => {
+    const start = sum;
+    sum += line.length;
+    return start;
+  });
 }
