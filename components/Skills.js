@@ -1,26 +1,27 @@
 import Reveal from "./Reveal";
 import styles from "./Skills.module.css";
 
-export default function Skills({ skills }) {
+// Навыки как страница характеристик: группа мелко, сами навыки крупным текстом.
+export default function Skills({ skills, t }) {
   return (
-    <Reveal as="section" id="skills" className="section" aria-labelledby="skills-title">
+    <section id="skills" className="section" aria-labelledby="skills-title">
       <div className="container">
-        <h2 id="skills-title" className="heading-2">Навыки</h2>
+        <h2 id="skills-title" className="headline">
+          {t.sections.skills}
+        </h2>
         <div className={styles.grid}>
-          {skills.map((skill) => (
-            <div key={skill.group} className="card">
-              <h3 className="heading-3">{skill.group}</h3>
-              <ul className="tags">
+          {skills.map((skill, i) => (
+            <Reveal key={skill.group} className={styles.column} style={{ "--delay": `${i * 80}ms` }}>
+              <h3 className={styles.group}>{skill.group}</h3>
+              <ul className={styles.items}>
                 {skill.items.map((item) => (
-                  <li key={item} className="tag">
-                    {item}
-                  </li>
+                  <li key={item}>{item}</li>
                 ))}
               </ul>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>
-    </Reveal>
+    </section>
   );
 }
