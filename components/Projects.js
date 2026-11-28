@@ -1,36 +1,37 @@
-import Window from "./Window";
+import Reveal from "./Reveal";
 import styles from "./Projects.module.css";
 
 export default function Projects({ projects }) {
   return (
-    <section id="projects" className="section" aria-labelledby="projects-title">
-      <h2 id="projects-title" className="heading">Проекты</h2>
-      <div className={styles.grid}>
-        {projects.map((project) => (
-          <Window
-            key={project.title}
-            as="article"
-            title={project.title}
-            label={project.status}
-            accent={project.status === "готово" ? "blue" : "pink"}
-          >
-            <p className={styles.description}>{project.description}</p>
-            <ul className={styles.stack}>
-              {project.stack.map((tech) => (
-                <li key={tech} className="chip">
-                  {tech}
-                </li>
-              ))}
-            </ul>
-            {/* Ссылку показываем, только если в данных настоящий URL, а не заглушка. */}
-            {project.link?.startsWith("http") && (
-              <a className={`pill ${styles.link}`} href={project.link} target="_blank" rel="noopener noreferrer">
-                {project.title}
-              </a>
-            )}
-          </Window>
-        ))}
+    <Reveal as="section" id="projects" className="section" aria-labelledby="projects-title">
+      <div className="container">
+        <h2 id="projects-title" className="heading-2">Проекты</h2>
+        <div className={styles.grid}>
+          {projects.map((project) => (
+            <article key={project.title} className={`card ${styles.project}`}>
+              <div className={styles.head}>
+                <h3 className={styles.title}>{project.title}</h3>
+                <span className={`${styles.status} ${project.status === "готово" ? styles.done : styles.progress}`}>
+                  {project.status}
+                </span>
+              </div>
+              <p className={`muted ${styles.description}`}>{project.description}</p>
+              <ul className="tags">
+                {project.stack.map((tech) => (
+                  <li key={tech} className="tag">
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+              {project.link && (
+                <a className={styles.link} href={project.link} target="_blank" rel="noopener noreferrer">
+                  {project.link.replace(/^https?:\/\//, "")} <span aria-hidden="true">↗</span>
+                </a>
+              )}
+            </article>
+          ))}
+        </div>
       </div>
-    </section>
+    </Reveal>
   );
 }
