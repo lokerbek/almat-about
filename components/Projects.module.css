@@ -4,6 +4,7 @@
 }
 
 .tile {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 32px;
@@ -42,7 +43,40 @@
   font-size: 1rem;
 }
 
+/* Ссылка в заголовке растянута на всю плитку: кликается вся карточка */
+.cover {
+  text-decoration: none;
+}
+
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+}
+
+.cover:focus-visible {
+  outline: none;
+}
+
+.cover:focus-visible::after {
+  outline: 2px solid var(--link);
+  outline-offset: 4px;
+}
+
+.more {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--link);
+}
+
+.tile:hover .more .arrow {
+  transform: translateX(4px);
+}
+
 .link {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   gap: 8px;
   font-family: var(--font-mono), monospace;
@@ -53,6 +87,7 @@
 }
 
 .arrow {
+  display: inline-block;
   transition: transform 300ms var(--ease);
 }
 
@@ -98,7 +133,8 @@
     transition: none;
   }
 
-  .link:hover .arrow {
+  .link:hover .arrow,
+  .tile:hover .more .arrow {
     transform: none;
   }
 }
