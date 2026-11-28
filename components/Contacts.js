@@ -7,7 +7,10 @@ export default function Contacts({ contacts }) {
       <h2 id="contacts-title" className="heading">
         Контакты <span aria-hidden="true">✦</span>
       </h2>
-      <Window title={contacts.email} accent="pink" className={styles.card}>
+      <Window accent="pink" className={styles.card}>
+        <p className={styles.email}>
+          <a href={`mailto:${contacts.email}`}>{contacts.email}</a>
+        </p>
         <ul className={styles.links}>
           <li>
             <a className="pill" href={`mailto:${contacts.email}`}>
