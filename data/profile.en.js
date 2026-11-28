@@ -3,10 +3,11 @@ export const profile = {
   name: "Almat Kobeibek",
   handle: "@lokerbek",
   status: "Looking for an internship · Astana / remote",
+  role: "Aspiring AI developer with a background in data analytics",
 
   hero: {
     hello: "Hi, I'm Almat.",
-    lead: "I'm studying to be a data analyst, working the till at H&M, and in the evenings I build things together with AI. This page is one of them.",
+    lead: "I study Big Data Analysis, work at H&M and experiment with AI development. I love it when an idea turns into a working product in one evening. This page is one of them.",
     terminal: [
       "> claude",
       "> read CLAUDE.md and build a page about me",
@@ -23,24 +24,28 @@ export const profile = {
 
   about: {
     story: [
-      "I'm a third-year Big Data Analysis student at Astana IT University. First year was tough, but by the second and third everything clicked: 99 in Data Mining, 93 in Deep Learning, 95 in Bioinformatics.",
-      "I've been working at H&M for a year and a half. It's a very social job: I've learned to talk calmly and professionally with all kinds of people and to explain to new hires how everything works.",
-      "And I'm hooked on vibe coding. I love the moment when an idea in my head turns into a link I can send to someone, all in one evening.",
+      "I'm a third-year Big Data Analysis student at Astana IT University. First year was hard, but then I got into data and ML: 99 in Data Mining, 93 in Deep Learning, 95 in Bioinformatics.",
+      "This summer I did an internship at VBox: in pandas I joined 11 tables about sales, vending machines and repairs, and put together a KPI report. I got 99/100.",
+      "I've been working at H&M for a year and a half. It's a very social job: I learned to talk calmly with all kinds of people and to explain to new hires how things work. It helps me understand what people actually need.",
+      "Lately I'm hooked on AI development. Getting ready-made code from Claude isn't enough for me: I want to understand how it works and be able to check the result. That's why I'm looking for an internship with a real product, code review and people more experienced than me.",
     ],
     interests: [
-      { title: "Vibe coding", text: "My main source of inspiration. Build it, show it, rebuild it." },
+      { title: "AI development", text: "My main source of inspiration. Build it with Claude Code, show it, rebuild it." },
+      { title: "Data", text: "I love it when a table with thousands of rows turns into one clear conclusion." },
       { title: "Hardware and tech", text: "I follow smartphones and PC hardware. Right now I'm figuring out the Neo4j graph database for a university project." },
-      { title: "Music", text: "Russian indie rock, post-punk, shoegaze, pop-punk, rap rock, hip-hop, neo-psychedelia. I like comparing how artists change from album to album." },
-      { title: "Internet culture", text: "Memes, TikTok and weird videos where you have to dig up the reference. Humor helps at work too." },
-      { title: "Co-op games", text: "I play with friends and break down why some game mechanics hook you and others don't." },
+      { title: "Music", text: "Russian indie rock, post-punk, shoegaze, pop-punk, rap rock, hip-hop, neo-psychedelia. I like comparing how an artist's sound changes from album to album." },
+      { title: "Internet culture", text: "Memes, TikTok and weird videos where you have to dig up the reference. I'm curious why one thing takes off and another doesn't." },
+      { title: "Co-op games", text: "I play with friends and notice why some game mechanics hook you and others don't." },
       { title: "Psychology", text: "I'm curious why people do what they do. It comes in handy when you build a product for them." },
       { title: "Experimental cooking", text: "I cook with whatever is at home and experiment with sauces. Prototyping of a kind, too." },
     ],
     learning: [
-      "Ship my first feature to production",
-      "Go through a real code review and learn from it",
-      "Understand Next.js deeper than “it works, good enough”",
-      "Learn how payments (Stripe) and background jobs (Trigger.dev) work",
+      "Ship my first feature to production and see how people use it",
+      "Read other people's code, find bugs and fix them",
+      "Go through a real code review and learn to work with feedback",
+      "Understand React and Next.js instead of just relying on AI",
+      "Learn Firebase, Stripe and Trigger.dev on real tasks",
+      "Give tasks to AI agents and check what they did",
     ],
   },
 
@@ -63,7 +68,7 @@ export const profile = {
     {
       title: "Vending network analytics",
       status: "done",
-      description: "Internship at VBox. Joined 11 tables: machines, offices, sales, repairs, stock. Calculated revenue by office, found the machines that break down most often and the products that need restocking.",
+      description: "Internship at VBox, on a training dataset from the company. Joined 11 tables: machines, offices, sales, repairs, stock. Calculated revenue by office, found the machines that break down most often and the products that need restocking.",
       stack: ["Python", "pandas", "Matplotlib", "Jupyter"],
       link: null,
     },
