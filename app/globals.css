@@ -1,8 +1,13 @@
 :root {
-  --bg: #f3f0ff;
-  --text: #14121f;
-  --pink: #ff4fd8;
-  --blue: #3ad7ff;
+  --bg: #000000;
+  --surface: #181818;
+  --surface-2: #1f1f1f;
+  --border: #313131;
+  --text: #ffffff;
+  --muted: #9b9b9b;
+  --done: #4ade80;
+  --progress: #fbbf24;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 * {
@@ -12,16 +17,29 @@
 }
 
 html {
+  color-scheme: dark;
   scroll-behavior: smooth;
 }
 
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-body), system-ui, sans-serif;
-  font-size: 1.0625rem;
-  line-height: 1.6;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5rem;
   -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
 }
 
 a {
@@ -29,79 +47,140 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--text);
-  outline-offset: 3px;
+  outline: 2px solid var(--text);
+  outline-offset: 4px;
 }
 
-.page {
-  max-width: 1080px;
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Раскладка */
+.container {
+  width: 100%;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 0 16px 80px;
+  padding: 0 16px;
 }
 
 .section {
-  padding-top: 72px;
-  animation: appear 0.6s ease both;
+  padding: 64px 0;
 }
 
-.heading {
-  font-family: var(--font-heading), sans-serif;
-  font-size: clamp(1.625rem, 5vw, 2.25rem);
-  line-height: 1.2;
-  margin-bottom: 24px;
+.heading-2 {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+  margin-bottom: 32px;
 }
 
-/* Кнопка-пилюля с бликом */
-.pill {
-  position: relative;
+.heading-3 {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  margin-bottom: 16px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 0 24px;
+  }
+
+  .section {
+    padding: 96px 0;
+  }
+
+  .heading-2 {
+    font-size: 3rem;
+    line-height: 1;
+    margin-bottom: 48px;
+  }
+}
+
+/* Карточка: плоская поверхность, рамка со всех сторон, подъём на hover */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  transition: transform 300ms var(--ease);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+/* Кнопки */
+.btn {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  padding: 8px 22px;
-  border: 2px solid var(--text);
-  border-radius: 999px;
-  background: var(--blue);
-  color: var(--text);
-  font-family: var(--font-heading), sans-serif;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
   font-size: 1rem;
+  line-height: 1.5rem;
   font-weight: 600;
   text-decoration: none;
-  overflow: hidden;
-  box-shadow: 3px 3px 0 var(--text);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition: transform 300ms var(--ease), opacity 300ms var(--ease);
 }
 
-.pill::before {
-  content: "";
-  position: absolute;
-  top: 3px;
-  left: 14px;
-  right: 14px;
-  height: 40%;
-  border-radius: 999px;
-  background: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0));
-  pointer-events: none;
+.btn:hover {
+  transform: translateY(-2px);
 }
 
-.pill:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 5px 5px 0 var(--text);
+.btn:active {
+  transform: scale(0.98);
 }
 
-.chip {
+.btn-primary {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* Метки: стек, навыки */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+}
+
+.tag {
   font-family: var(--font-mono), monospace;
   font-size: 1rem;
+  line-height: 1.5rem;
   padding: 4px 12px;
-  border: 2px solid var(--text);
-  border-radius: 12px;
-  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  background: var(--surface-2);
 }
 
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
+/* Появление при скролле: атрибут data-reveal ставит компонент Reveal */
+[data-reveal="hidden"] {
+  opacity: 0;
+  transform: translateY(32px);
+}
+
+[data-reveal="shown"] {
+  opacity: 1;
+  transform: none;
+  transition: opacity 700ms var(--ease), transform 700ms var(--ease);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -109,11 +188,22 @@ a {
     scroll-behavior: auto;
   }
 
-  .section,
-  .pill,
-  .pill:hover {
-    animation: none;
+  [data-reveal="hidden"] {
+    transform: none;
+  }
+
+  [data-reveal="shown"] {
+    transition: opacity 700ms linear;
+  }
+
+  .card,
+  .btn {
     transition: none;
+  }
+
+  .card:hover,
+  .btn:hover,
+  .btn:active {
     transform: none;
   }
 }

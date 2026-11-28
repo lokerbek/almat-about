@@ -1,32 +1,25 @@
-import { Unbounded, Inter, Space_Mono } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import { profile } from "@/data/profile";
 import "./globals.css";
 
-const unbounded = Unbounded({
-  variable: "--font-heading",
+const geist = Geist({
+  variable: "--font-sans",
   subsets: ["latin", "cyrillic"],
 });
 
-const inter = Inter({
-  variable: "--font-body",
-  subsets: ["latin", "cyrillic"],
-});
-
-// У Space Mono нет кириллицы, поэтому им набраны только латинские метки (стек в чипах).
-const spaceMono = Space_Mono({
+const geistMono = Geist_Mono({
   variable: "--font-mono",
-  subsets: ["latin"],
-  weight: ["400", "700"],
+  subsets: ["latin", "cyrillic"],
 });
 
 export const metadata = {
-  title: `${profile.name} — ${profile.role}`,
-  description: profile.tagline,
+  title: `${profile.name} ${profile.handle}`,
+  description: profile.hero.lead,
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="ru" className={`${unbounded.variable} ${inter.variable} ${spaceMono.variable}`}>
+    <html lang="ru" className={`${geist.variable} ${geistMono.variable}`}>
       <body>{children}</body>
     </html>
   );
