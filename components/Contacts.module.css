@@ -1,16 +1,40 @@
-.card {
-  max-width: 560px;
+.panel {
+  padding: 40px 24px;
 }
 
-.email {
-  font-size: 1.125rem;
-  margin-bottom: 16px;
-  overflow-wrap: anywhere;
+/* Большая плашка не прыгает на hover, как остальные карточки */
+.panel:hover {
+  transform: none;
 }
 
-.links {
+.cta {
+  max-width: 680px;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  margin-bottom: 32px;
+}
+
+.actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  list-style: none;
+  margin-bottom: 24px;
+}
+
+.email {
+  font-family: var(--font-mono), monospace;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  text-underline-offset: 4px;
+}
+
+@media (min-width: 768px) {
+  .panel {
+    padding: 64px;
+  }
+
+  .cta {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+  }
 }
