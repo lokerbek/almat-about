@@ -1,37 +1,43 @@
 import Reveal from "./Reveal";
 import styles from "./Projects.module.css";
 
-export default function Projects({ projects }) {
+export default function Projects({ projects, t }) {
   return (
-    <Reveal as="section" id="projects" className="section" aria-labelledby="projects-title">
+    <section id="projects" className={`section light ${styles.section}`} aria-labelledby="projects-title">
       <div className="container">
-        <h2 id="projects-title" className="heading-2">Проекты</h2>
+        <h2 id="projects-title" className="headline">
+          {t.sections.projects}
+        </h2>
         <div className={styles.grid}>
-          {projects.map((project) => (
-            <article key={project.title} className={`card ${styles.project}`}>
+          {projects.map((project, i) => (
+            <Reveal
+              as="article"
+              key={project.title}
+              className={`${styles.tile} ${i === 0 ? styles.featured : ""}`}
+              style={{ "--delay": `${i * 80}ms` }}
+            >
               <div className={styles.head}>
-                <h3 className={styles.title}>{project.title}</h3>
-                <span className={`${styles.status} ${project.status === "готово" ? styles.done : styles.progress}`}>
+                <span className={`${styles.status} ${project.status === t.statusDone ? styles.done : styles.progress}`}>
                   {project.status}
                 </span>
+                <h3 className={styles.title}>{project.title}</h3>
               </div>
-              <p className={`muted ${styles.description}`}>{project.description}</p>
-              <ul className="tags">
-                {project.stack.map((tech) => (
-                  <li key={tech} className="tag">
-                    {tech}
-                  </li>
-                ))}
-              </ul>
-              {project.link && (
-                <a className={styles.link} href={project.link} target="_blank" rel="noopener noreferrer">
-                  {project.link.replace(/^https?:\/\//, "")} <span aria-hidden="true">↗</span>
-                </a>
-              )}
-            </article>
+              <div className={styles.body}>
+                <p className={styles.description}>{project.description}</p>
+                <p className={styles.stack}>{project.stack.join(" / ")}</p>
+                {project.link && (
+                  <a className={styles.link} href={project.link} target="_blank" rel="noopener noreferrer">
+                    {project.link.replace(/^https?:\/\//, "")}
+                    <span className={styles.arrow} aria-hidden="true">
+                      ↗
+                    </span>
+                  </a>
+                )}
+              </div>
+            </Reveal>
           ))}
         </div>
       </div>
-    </Reveal>
+    </section>
   );
 }

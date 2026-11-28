@@ -1,38 +1,39 @@
 .grid {
   display: grid;
   gap: 16px;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
 }
 
-.project {
+.tile {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 32px;
+  padding: 32px 24px;
+  background: var(--surface);
+  border-radius: 28px;
 }
 
 .head {
   display: flex;
+  flex-direction: column;
   align-items: flex-start;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
+  gap: 16px;
 }
 
 .title {
-  font-size: 1.5rem;
-  line-height: 2rem;
+  font-size: 2.25rem;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
 }
 
 .status {
-  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 4px 12px;
   border: 1px solid currentColor;
   border-radius: 9999px;
-  font-family: var(--font-mono), monospace;
-  white-space: nowrap;
+  font-size: 1rem;
+  font-weight: 500;
 }
 
 .status::before {
@@ -51,12 +52,80 @@
   color: var(--progress);
 }
 
+.body {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+}
+
 .description {
-  flex-grow: 1;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.stack {
+  font-family: var(--font-mono), monospace;
+  font-size: 1rem;
 }
 
 .link {
+  display: inline-flex;
+  gap: 8px;
   font-family: var(--font-mono), monospace;
+  font-size: 1rem;
+  color: var(--link);
   overflow-wrap: anywhere;
   text-underline-offset: 4px;
+}
+
+.arrow {
+  transition: transform 300ms var(--ease);
+}
+
+.link:hover .arrow {
+  transform: translate(2px, -2px);
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .tile {
+    padding: 48px;
+    gap: 40px;
+  }
+
+  .title {
+    font-size: 3rem;
+  }
+
+  .description {
+    font-size: 1.25rem;
+  }
+
+  /* Первый проект — широкая плитка: заголовок слева, описание справа */
+  .featured {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 48px;
+    padding: 64px;
+  }
+
+  .featured .title {
+    font-size: 4.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow {
+    transition: none;
+  }
+
+  .link:hover .arrow {
+    transform: none;
+  }
 }
