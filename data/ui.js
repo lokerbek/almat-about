@@ -3,6 +3,7 @@ export const ui = {
   ru: {
     lang: "ru",
     path: "/",
+    prefix: "",
     sections: {
       about: "Обо мне",
       interests: "Интересы",
@@ -14,12 +15,25 @@ export const ui = {
       contacts: "Контакты",
     },
     nav: ["about", "projects", "experience", "contacts"],
+    navHowIBuilt: "Как я сделал",
+    howIBuiltMore: "Подробнее, как я делал →",
     statusDone: "готово",
-    switchTo: { href: "/en", label: "EN", title: "English version" },
+    project: {
+      back: "← Все проекты",
+      stack: "Стек",
+      task: "Задача",
+      done: "Что сделал",
+      result: "Результат",
+      learned: "Чему научился",
+      open: "Подробнее",
+    },
+    lessons: "Что я понял",
+    switchTo: { lang: "en", label: "EN", title: "English version" },
   },
   en: {
     lang: "en",
     path: "/en",
+    prefix: "/en",
     sections: {
       about: "About",
       interests: "Interests",
@@ -31,7 +45,25 @@ export const ui = {
       contacts: "Contact",
     },
     nav: ["about", "projects", "experience", "contacts"],
+    navHowIBuilt: "How I built it",
+    howIBuiltMore: "More on how I built it →",
     statusDone: "done",
-    switchTo: { href: "/", label: "RU", title: "Русская версия" },
+    project: {
+      back: "← All projects",
+      stack: "Stack",
+      task: "Task",
+      done: "What I did",
+      result: "Result",
+      learned: "What I learned",
+      open: "Read more",
+    },
+    lessons: "What I realized",
+    switchTo: { lang: "ru", label: "RU", title: "Русская версия" },
   },
 };
+
+// Адрес той же страницы на другом языке: /how-i-built ↔ /en/how-i-built.
+export function altHref(t, subpath = "") {
+  const other = ui[t.switchTo.lang];
+  return `${other.prefix}${subpath}` || "/";
+}

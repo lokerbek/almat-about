@@ -4,14 +4,14 @@
   font-size: 1rem;
 }
 
-.footerInner {
+.inner {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 16px;
 }
 
-.footerInner a {
+.inner a {
   color: var(--muted);
   text-underline-offset: 4px;
 }
