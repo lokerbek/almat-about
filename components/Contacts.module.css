@@ -1,0 +1,71 @@
+.section {
+  position: relative;
+  overflow: hidden;
+}
+
+.glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(900px, 120vw);
+  aspect-ratio: 2 / 1;
+  transform: translate(-50%, -50%);
+  background:
+    radial-gradient(closest-side, rgba(90, 200, 250, 0.35), transparent),
+    radial-gradient(closest-side at 70% 60%, rgba(254, 197, 12, 0.22), transparent);
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.label {
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+.cta {
+  max-width: 14em;
+  font-size: 2.25rem;
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  margin-bottom: 48px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.email {
+  font-family: var(--font-mono), monospace;
+  font-size: 1rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  text-underline-offset: 4px;
+}
+
+@media (min-width: 768px) {
+  .cta {
+    font-size: 4.5rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .cta {
+    font-size: 6rem;
+  }
+}
