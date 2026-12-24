@@ -1,0 +1,54 @@
+.header {
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+
+.title {
+  max-width: 14ch;
+  font-size: 3rem;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  margin-bottom: 32px;
+}
+
+.intro {
+  max-width: 680px;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.lessons {
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.lessons li {
+  padding: 32px 0;
+  border-top: 1px solid var(--line);
+  font-size: 1.5rem;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+@media (min-width: 768px) {
+  .header {
+    padding-top: 128px;
+    padding-bottom: 96px;
+  }
+
+  .title {
+    font-size: 6rem;
+  }
+
+  .intro {
+    font-size: 1.5rem;
+  }
+
+  .lessons li {
+    padding: 48px 0;
+    font-size: 3rem;
+    line-height: 1.1;
+  }
+}

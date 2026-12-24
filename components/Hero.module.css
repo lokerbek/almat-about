@@ -1,0 +1,179 @@
+.hero {
+  padding: 80px 0 96px;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Ступенчатое появление при загрузке: каждый элемент со своей задержкой */
+.intro > * {
+  animation: rise 900ms var(--ease) both;
+  animation-delay: calc(var(--i) * 90ms + 100ms);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 16px;
+  margin-bottom: 32px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  font-size: 1rem;
+  text-align: left;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: var(--sky);
+  box-shadow: 0 0 12px var(--sky);
+}
+
+.name {
+  font-size: 1.125rem;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.role {
+  max-width: 36ch;
+  font-size: 1rem;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+.title {
+  font-size: 3rem;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  max-width: 12ch;
+  margin-bottom: 24px;
+}
+
+.lead {
+  max-width: 640px;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: var(--muted);
+  margin-bottom: 40px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* Терминал на «подиуме»: мягкое свечение под ним и бегущая рамка */
+.stage {
+  position: relative;
+  max-width: 880px;
+  margin-top: 80px;
+  margin-bottom: 96px;
+}
+
+.halo {
+  position: absolute;
+  inset: 15% 10%;
+  background: conic-gradient(from 90deg, var(--sky), var(--gold), var(--sky));
+  filter: blur(72px);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.frame {
+  position: relative;
+  padding: 1px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--line);
+}
+
+.frame::before {
+  content: "";
+  position: absolute;
+  inset: -100%;
+  background: conic-gradient(from 0deg, transparent 0 62%, var(--sky) 75%, var(--gold) 85%, transparent 92%);
+  animation: spin 7s linear infinite;
+}
+
+.frame > * {
+  position: relative;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* Терминал выпрямляется из наклона, пока въезжает в кадр. Только там, где браузер умеет scroll-timeline */
+@supports (animation-timeline: view()) {
+  .stage {
+    animation: unfold linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 40%;
+  }
+
+  @keyframes unfold {
+    from {
+      transform: perspective(1200px) rotateX(22deg) scale(0.9);
+      opacity: 0.5;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding: 128px 0 160px;
+  }
+
+  .title {
+    font-size: 6rem;
+  }
+
+  .lead {
+    font-size: 1.5rem;
+  }
+
+  .stage {
+    margin-top: 128px;
+    margin-bottom: 160px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .title {
+    font-size: 8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro > *,
+  .stage {
+    animation: none;
+  }
+
+  .frame::before {
+    animation: none;
+  }
+}

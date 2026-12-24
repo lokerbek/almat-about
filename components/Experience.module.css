@@ -1,0 +1,54 @@
+.list {
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.row {
+  display: grid;
+  gap: 16px;
+  padding: 32px 0;
+  border-top: 1px solid var(--line);
+}
+
+.period {
+  font-family: var(--font-mono), monospace;
+  font-size: 1rem;
+  color: var(--gold);
+}
+
+.place {
+  font-size: 1.875rem;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+
+.role {
+  font-size: 1.25rem;
+  margin-top: 8px;
+}
+
+.note {
+  color: var(--muted);
+}
+
+@media (min-width: 900px) {
+  .row {
+    grid-template-columns: 3fr 5fr 4fr;
+    gap: 32px;
+    padding: 48px 0;
+  }
+
+  .period {
+    padding-top: 12px;
+  }
+
+  .place {
+    font-size: 2.25rem;
+  }
+
+  .note {
+    padding-top: 12px;
+    font-size: 1.125rem;
+  }
+}

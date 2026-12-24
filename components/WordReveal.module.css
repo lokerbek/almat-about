@@ -1,0 +1,20 @@
+.text {
+  display: grid;
+  gap: 40px;
+}
+
+.on,
+.off {
+  transition: opacity 400ms var(--ease);
+}
+
+.off {
+  opacity: 0.3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .on,
+  .off {
+    transition: none;
+  }
+}
